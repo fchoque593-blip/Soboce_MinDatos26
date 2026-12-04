@@ -35,11 +35,11 @@ jupyter notebook   # abrir notebooks/ y ejecutarlos en orden, del 01 al 07
 | Gas natural en el 25 % de lotes con rutas más largas | CDO_Ton de 102,85 a ≈ 80,1 Bs/Ton | `src/combustible_alternativo.py` |
 | Gas natural en el 40 % de la flota | CDO_Ton ≈ 78,5 Bs/Ton (meta) | `src/combustible_alternativo.py` |
 | Costo de la misma energía con gas frente al diésel | Entre 82 % y 85 % menos (GNV Bs 2,73/m³ frente a diésel Bs 18,86/L) | `notebooks/07_solucion_gas_natural.ipynb` |
-| Recuperación de la inversión por camión convertido | Unos 11 días con Bs 20.000; unos 3,5 meses con un costo 10 veces mayor | `notebooks/07_solucion_gas_natural.ipynb` |
+| Recuperación de la inversión por camión convertido | Unos 10 a 11 días con Bs 20.000; unos 3,5 meses con un costo 10 veces mayor | `notebooks/07_solucion_gas_natural.ipynb` |
 
 La comparación final de modelos y el cumplimiento de los criterios de éxito están en `notebooks/06_evaluacion_crisp_dm.ipynb`. La propuesta de solución, con las fuentes de cada precio y factor técnico, está en `notebooks/07_solucion_gas_natural.ipynb`. Las cifras de gas natural son estimaciones de ahorro bruto de combustible, sin considerar la inversión en la conversión.
 
-![Costo del diésel por tonelada antes y después de convertir camiones a gas](results/solucion_gnv/02_cdo_antes_y_despues.png)
+![Costo del diésel por tonelada antes y después de convertir camiones a gas](results/solucion_gnv/02_cdo_diesel_vs_gas.png)
 
 ## Flujo de trabajo (Git Flow)
 `main` (estable) <- `develop` (integración) <- `feat/...` y `fix/...`, mediante Pull Requests revisados antes de integrarse.
