@@ -30,11 +30,10 @@ Base DS 5676: diésel Bs 18.14/L, CDO 102.85 Bs/Ton (solo 34 lotes). GNV Bs 2.73
 - Rutas largas con camión pesado probablemente requieren GNL (autonomía); aquí se usó precio de GNV, no de GNL.
 - Falta confirmar que el precio de GNV aplique a una flota industrial.
 - El co-procesamiento (AFR: residuos, biomasa) reemplaza combustible **del horno**, no diésel; el dataset no tiene consumo del horno, por eso no se simula.
+Base: precio aplicado en el dataset Bs 18.14/L (el DS 5676 fijó transitoriamente Bs 18).
 
 ## 4. Actualización posterior a los datos (terminan el 28-ago-2026)
-Según prensa: referencial para grandes consumidores Bs 16.50 (3-sep); DS 5716 retiró la subvención general (19-sep, Bs 17.95);
-precio en surtidor Bs 18.86 desde el 30-nov. No se confirmó que 18.86 aplique a grandes consumidores.
-
+Según prensa: referencial para grandes consumidores Bs 16.50 (3-sep); DS 5716 retiró la subvención general (19-sep, Bs 17.95); subió a Bs 20.57 (24-nov) y bajó a Bs 18.86 (30-nov), Precio Final Regulado según la ANH. No se confirmó que 18.86 aplique a grandes consumidores.
 ## Fuentes
 - https://www.reduno.com.bo/economia/precio-referencial-del-diesel-baja-de-bs-18-a-bs-16-50-quienes-pagaran-este-precio-202694104335
 - https://www.reduno.com.bo/noticias/diesel-estos-fueron-los-cambios-de-precio-desde-que-se-elimino-la-subvencion-2026113062140
