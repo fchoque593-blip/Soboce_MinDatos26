@@ -1,0 +1,9 @@
+objetivo,modelo,conjunto,R2,RMSE
+Consumo_Diesel_Total_L,lineal,train,0.9501,1006.2423
+Consumo_Diesel_Total_L,lineal,test,0.9481,1037.7742
+Consumo_Diesel_Total_L,random forest,train,0.9798,641.0388
+Consumo_Diesel_Total_L,random forest,test,0.9577,937.3068
+Costo_Produccion_Bs_Ton,lineal,train,0.3118,20.1168
+Costo_Produccion_Bs_Ton,lineal,test,0.2716,19.949
+Costo_Produccion_Bs_Ton,random forest,train,0.6585,14.1696
+Costo_Produccion_Bs_Ton,random forest,test,0.2529,20.2036
