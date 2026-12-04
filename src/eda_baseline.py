@@ -6,14 +6,19 @@ Impacto del precio del diésel en los costos de producción de la cementera SOBO
 Requisitos: pandas, matplotlib (para los histogramas/boxplots), scikit-learn (opcional, fases posteriores).
 """
 from pathlib import Path
+import os
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 pd.set_option("display.width", 160)
 
-ARCHIVO = Path("../Data/Impacto_Diesel_Cementera_SOBOCE.csv")
+ARCHIVO = Path(__file__).resolve().parents[1] / "data" / "Impacto_Diesel_Cementera_SOBOCE.xlsx"
 
-df = pd.read_csv(ARCHIVO)
+df = pd.read_excel(ARCHIVO, sheet_name="Datos_SOBOCE_Bolivia")
+SALIDA = Path(__file__).resolve().parents[1] / "results" / "eda"
+SALIDA.mkdir(parents=True, exist_ok=True)
 df["Fecha"] = pd.to_datetime(df["Fecha"])
 
 # KPI explicativo derivado
@@ -92,7 +97,7 @@ def pregunta_3_valores_atipicos(df: pd.DataFrame, columnas: list[str]) -> pd.Dat
         ax.set_title(col)
         plt.suptitle("")
         plt.tight_layout()
-        plt.savefig(f"boxplot_{col}.png", dpi=120)
+        plt.savefig(SALIDA / f"boxplot_{col}.png", dpi=120)
         plt.close(fig)
 
     return pd.DataFrame(resultados)
@@ -121,7 +126,7 @@ def pregunta_4_distribucion(df: pd.DataFrame, columnas: list[str]) -> pd.DataFra
         df[col].hist(bins=30, ax=ax)
         ax.set_title(f"Distribución: {col}")
         plt.tight_layout()
-        plt.savefig(f"hist_{col}.png", dpi=120)
+        plt.savefig(SALIDA / f"hist_{col}.png", dpi=120)
         plt.close(fig)
 
     return resumen
@@ -147,7 +152,7 @@ def pregunta_5_relaciones(df: pd.DataFrame) -> pd.Series:
     ax.set_xticklabels(matriz.columns, rotation=90, fontsize=6)
     ax.set_yticklabels(matriz.columns, fontsize=6)
     plt.tight_layout()
-    plt.savefig("matriz_correlacion.png", dpi=120)
+    plt.savefig(SALIDA / "matriz_correlacion.png", dpi=120)
     plt.close(fig)
 
     return corr
