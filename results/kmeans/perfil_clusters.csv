@@ -1,0 +1,5 @@
+﻿Cluster,Segmento,Lotes,Precio_Bs_L,Distancia_km,Volumen_Ton,Horas_Maq,N_Vehiculos,CDO_Ton,Litros_por_Ton,Pct_PostSubsidio
+0,Rutas largas,2373,3.75,194.14,2500.86,18.16,80.78,28.47,7.6,0.0
+1,Alto volumen y flota,3443,3.75,123.47,2880.36,17.94,93.77,20.47,5.46,0.03
+2,Post-subsidio (diésel caro),972,9.89,136.29,2532.75,17.99,81.83,57.78,5.85,100.0
+3,Rutas cortas y bajo volumen,3212,3.75,108.63,2296.21,17.94,73.7,18.65,4.97,0.0
