@@ -21,13 +21,32 @@ pip install -r requirements.txt
 python src/eda_baseline.py
 python src/validacion_modelos.py
 python src/combustible_alternativo.py
-jupyter notebook   # abrir notebooks/ en orden (pip install notebook)
+jupyter notebook   # abrir notebooks/ y ejecutarlos en orden, del 01 al 06
 ```
 
 ## Resultados principales
-Ver `docs/revision_y_alternativa.md`. Simulación: con 40 % de la flota de transporte a GNV dedicado, el CDO bajo DS 5676 pasa de 102.85 a 78.53 Bs/Ton (ahorro bruto de combustible, sin inversión).
+| Resultado | Valor | Dónde se genera |
+|---|---|---|
+| Participación del transporte en el consumo de diésel | 71,8 % | `notebooks/02_eda_y_analisis.ipynb` |
+| CDO_Ton histórico / con el DS 5676 | 25,41 / 102,85 Bs/Ton | `notebooks/02_eda_y_analisis.ipynb` |
+| Regresión logística, validación temporal (desde 2024) | Accuracy 91,0 %, recall 86,3 %, AUC 0,98 | `notebooks/03_regresion_logistica.ipynb` |
+| Árbol de decisión, validación temporal (desde 2024) | Accuracy 70,8 %, recall 46,4 %, AUC 0,75 | `notebooks/04_arbol_decision.ipynb` |
+| K-Means (K = 4) | Silhouette 0,24; grupos estables (ARI 0,96); rutas largas ≈ 138 Bs/Ton con el DS 5676 | `notebooks/05_kmeans.ipynb` |
+| Gas natural en el 25 % de lotes con rutas más largas | CDO_Ton de 102,85 a ≈ 80,1 Bs/Ton | `src/combustible_alternativo.py` |
+| Gas natural en el 40 % de la flota | CDO_Ton ≈ 78,5 Bs/Ton (meta) | `src/combustible_alternativo.py` |
 
-![Escenarios](results/escenarios_gnv.png)
+La comparación final de modelos y el cumplimiento de los criterios de éxito están en `notebooks/06_evaluacion_crisp_dm.ipynb`. Las cifras de gas natural son estimaciones de ahorro bruto de combustible, sin considerar la inversión en la conversión.
+
+![Escenarios de gas natural frente a la meta](results/evaluacion/escenarios_gnv_vs_meta.png)
 
 ## Flujo de trabajo (Git Flow)
-`main` (estable) <- `develop` (integración) <- `feat/...` y `fix/...`, mediante Pull Requests.
+`main` (estable) <- `develop` (integración) <- `feat/...` y `fix/...`, mediante Pull Requests revisados antes de integrarse.
+
+## Aportes del equipo
+| Integrante | Rama | Pull Request | Aporte |
+|---|---|---|---|
+| Abril Michelle Cayllagua Marca | `feat/abril-combustible-alternativo` | #4 | Estructura del repositorio, validación de modelos y simulación de gas natural (`src/`) |
+| Isabel Belen Castillo Miranda | `feat/eda-limpieza`, `fix/metricas-evaluacion` | #6, #9 | Análisis exploratorio y preparación de datos (notebook 02); evaluación CRISP-DM (notebook 06) |
+| Arnold Rodrigo Villa Lopez | `arnold/feat/modelo-arbol-decision` | #7 | Árbol de decisión con validación temporal (notebook 04) |
+| Daniel Gustavo Zambrana Rondon | `feat/regresion-logistica` | #8 | Regresión logística con validación temporal (notebook 03) |
+| Wara Jhoseany Callejas Mullisaca | `feat/modelo-clustering`, `feat/resumen-kmeans-gnv`, `docs/readme-final` | #5, #10 | Segmentación K-Means (notebook 05), resumen de K-Means y gas natural en la evaluación, revisión e integración de los Pull Requests |
